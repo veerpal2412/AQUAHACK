@@ -12,7 +12,7 @@ const AllHackathons = () => {
   useEffect(() => {
     const fetchHackathons = async () => {
       try {
-        const res = await axios.get('http://localhost:5000/api/admin/all-hackathons', {
+        const res = await axios.get('https://aquahack-backend.onrender.com/api/admin/all-hackathons', {
           headers: {
             Authorization: `Bearer ${localStorage.getItem("token")}`
           }

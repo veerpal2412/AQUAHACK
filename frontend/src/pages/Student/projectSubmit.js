@@ -20,7 +20,7 @@ const SubmitProject = () => {
 
 const fetchTeamInfo = async () => {
   try {
-    const res = await axios.get(`http://localhost:5000/api/student/my-team/${id}`, {
+    const res = await axios.get(`https://aquahack-backend.onrender.com/api/student/my-team/${id}`, {
       headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
     });
     if (res.data.team) {
@@ -39,7 +39,7 @@ const fetchTeamInfo = async () => {
   const fetchHackathonDetails = async () => {
     try {
       console.log("📡 Fetching all hackathons for student...");
-      const res = await axios.get(`http://localhost:5000/api/student/hackathons`, {
+      const res = await axios.get(`https://aquahack-backend.onrender.com/api/student/hackathons`, {
         headers: {
           Authorization: `Bearer ${localStorage.getItem('token')}`
         }
@@ -72,7 +72,8 @@ const fetchTeamInfo = async () => {
     }
 
     try {
- const res = await axios.post(`http://localhost:5000/api/student/hackathons/${id}/submit-project`, {
+ const res = await axios.post(`https://aquahack-backend.onrender.com/api/student/hackathons/${id}/submit-project`
+, {
   title,
   description,
   githubLink

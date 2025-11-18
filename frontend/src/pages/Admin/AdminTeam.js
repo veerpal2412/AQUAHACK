@@ -12,7 +12,7 @@ const AdminTeams = () => {
   useEffect(() => {
     const fetchTeams = async () => {
       try {
-        const res = await axios.get('http://localhost:5000/api/admin/teams', {
+        const res = await axios.get('https://aquahack-backend.onrender.com/api/admin/teams', {
           headers: {
             Authorization: `Bearer ${localStorage.getItem('token')}`,
           },

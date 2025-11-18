@@ -12,12 +12,12 @@ function UserManagement() {
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(true);
   useEffect(() => {
-  axios.get('http://localhost:5000/api/admin/test')
+  axios.get('https://aquahack-backend.onrender.com/api/admin/test')
     .then(res => console.log('✅ Test success:', res.data))
     .catch(err => console.error('❌ Test error:', err));
 }, []);
 useEffect(() => {
-  axios.get('http://localhost:5000/api/admin/users', {
+  axios.get('https://aquahack-backend.onrender.com/api/admin/users', {
     headers: {
       Authorization: `Bearer ${localStorage.getItem('token')}`
     },
@@ -37,7 +37,7 @@ useEffect(() => {
   const handleDelete = async (userId) => {
   if (!window.confirm('Are you sure you want to delete this user?')) return;
   try {
-    await axios.delete(`http://localhost:5000/api/admin/user/${userId}`, {
+    await axios.delete(`https://aquahack-backend.onrender.com/api/admin/user/${userId}`, {
       withCredentials: true,
     });
     setUsers((prevUsers) => prevUsers.filter((user) => user._id !== userId));
@@ -48,7 +48,7 @@ useEffect(() => {
 };
 const handleRoleChange = async (userId, newRole) => {
   try {
-    await axios.patch(`http://localhost:5000/api/admin/user/${userId}/role`, {
+    await axios.patch(`https://aquahack-backend.onrender.com/api/admin/user/${userId}/role`, {
       role: newRole,
     }, {
       withCredentials: true,

@@ -14,7 +14,7 @@ function Dashboard() {
 
     const fetchHackathons = async () => {
       try {
-        const res = await axios.get('/api/admin/hackathons', {
+        const res = await axios.get('https://aquahack-backend.onrender.com/api/admin/hackathons', {
           headers: {
             Authorization: `Bearer ${localStorage.getItem("token")}`,
           },

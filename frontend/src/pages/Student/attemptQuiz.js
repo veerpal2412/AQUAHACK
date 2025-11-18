@@ -17,7 +17,7 @@ const AttemptQuiz = () => {
 
   useEffect(() => {
     axios
-      .get(`http://localhost:5000/api/student/hackathons/${id}/quiz`, {
+      .get(`https://aquahack-backend.onrender.com/api/student/hackathons/${id}/quiz`, {
         headers: {
           Authorization: `Bearer ${localStorage.getItem('token')}`
         }
@@ -45,7 +45,8 @@ const AttemptQuiz = () => {
 
   try {
     const res = await axios.post(
-      `http://localhost:5000/api/student/hackathons/${id}/submit-quiz`,
+      `https://aquahack-backend.onrender.com/api/student/hackathons/${id}/submit-quiz`
+,
       { answers: answersArray },
       {
         headers: {

@@ -18,7 +18,7 @@ const StudentHackathons = () => {
     setLoading(true);
     setError(null);
     try {
-      const res = await axios.get('http://localhost:5000/api/student/hackathons', {
+      const res = await axios.get('https://your-backend.onrender.com/api/student/hackathons', {
         headers: {
           Authorization: `Bearer ${localStorage.getItem('token')}`
         }

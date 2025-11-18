@@ -13,7 +13,7 @@ const StudentProfile = () => {
   useEffect(() => {
     const fetchProfile = async () => {
       try {
-        const res = await axios.get('http://localhost:5000/api/student/profile', {
+        const res = await axios.get('https://hack-backend-veer.onrender.com/api/student/profile', {
           headers: {
             Authorization: `Bearer ${localStorage.getItem('token')}`,
           },

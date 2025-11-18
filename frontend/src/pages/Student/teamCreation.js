@@ -19,7 +19,7 @@ const CreateTeam = () => {
   const fetchHackathons = async () => {
     try {
       const token = localStorage.getItem('token');
-      const res = await axios.get('http://localhost:5000/api/student/hackathons', {
+      const res = await axios.get('https://aquahack-backend.onrender.com/api/student/hackathons', {
         headers: {
           Authorization: `Bearer ${token}`,
         },
@@ -54,7 +54,7 @@ const CreateTeam = () => {
     try {
       const token = localStorage.getItem('token');
       const res = await axios.post(
-        'http://localhost:5000/api/student/create-team',
+       'https://aquahack-backend.onrender.com/api/student/create-team',
         formData,
         {
           headers: {

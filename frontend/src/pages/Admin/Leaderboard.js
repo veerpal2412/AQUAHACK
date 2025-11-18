@@ -21,7 +21,7 @@ const Leaderboard = () => {
     return;
   }
 
-  axios.get(`http://localhost:5000/api/admin/hackathons/${id}/leaderboard`, {
+  axios.get(`https://aquahack-backend.onrender.com/api/admin/hackathons/${id}/leaderboard`, {
     headers: {
       Authorization: `Bearer ${token}`
     }

@@ -16,7 +16,7 @@ const ProjectSubmissions = () => {
 
   const fetchProjectHackathons = async () => {
     try {
-  const res = await axios.get('http://localhost:5000/api/admin/all-hackathons', {
+  const res = await axios.get('https://aquahack-backend.onrender.com/api/admin/all-hackathons', {
         headers: { Authorization: `Bearer ${localStorage.getItem('token')}` },
       });
       const projectsOnly = res.data.filter(h => h.mode === 'project');
@@ -29,7 +29,8 @@ const ProjectSubmissions = () => {
   const fetchSubmissions = async (hackathonId) => {
     try {
       setSelectedHackathonId(hackathonId);
-      const res = await axios.get(`http://localhost:5000/api/admin/hackathons/${hackathonId}/submissions`, {
+      const res = await axios.get(`https://aquahack-backend.onrender.com/api/admin/hackathons/${hackathonId}/submissions`
+, {
         headers: { Authorization: `Bearer ${localStorage.getItem('token')}` },
       });
       setSubmissions(res.data.submissions || []);
@@ -40,7 +41,8 @@ const ProjectSubmissions = () => {
 
   const rateSubmission = async (submissionId, rating) => {
     try {
-      await axios.put(`http://localhost:5000/api/admin/submissions/${submissionId}/rate`, { rating }, {
+      await axios.put(`https://aquahack-backend.onrender.com/api/admin/submissions/${submissionId}/rate`
+, { rating }, {
         headers: { Authorization: `Bearer ${localStorage.getItem('token')}` },
       });
       alert('✅ Rated successfully!');
